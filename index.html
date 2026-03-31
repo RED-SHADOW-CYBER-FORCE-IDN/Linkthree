@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Zaiba Fashion - Premium Streetwear & Modest Apparel</title>
+
+    <!-- Primary Meta Tags -->
+    <meta name="title" content="Zaiba Fashion Official Store">
+    <meta name="description" content="Premium Streetwear & Modest Fashion. Eksplorasi koleksi pakaian premium terbaru dari Zaiba Fashion.">
+
+    <!-- Open Graph / Facebook / WhatsApp (Preview Link) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://zaibafashion.com/"> <!-- GANTI DENGAN DOMAIN/LINK ASLI NANTI -->
+    <meta property="og:title" content="Zaiba Fashion Official Store">
+    <meta property="og:description" content="Premium Streetwear & Modest Fashion. Eksplorasi koleksi pakaian premium terbaru dari Zaiba Fashion.">
+    <!-- WA/FB butuh URL komplit (absolut) untuk gambar, pastikan nanti pakai URL produksi -->
+    <meta property="og:image" content="public/logo-profil.png">
+
+    <!-- Twitter / X -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://zaibafashion.com/">
+    <meta property="twitter:title" content="Zaiba Fashion Official Store">
+    <meta property="twitter:description" content="Premium Streetwear & Modest Fashion. Eksplorasi pakaian kelas atas Zaiba Fashion.">
+    <meta property="twitter:image" content="public/logo-profil.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            bg: '#0f172a',
+                            card: '#1e293b',
+                            gold: '#c5a059',
+                            goldLight: '#eecda3',
+                            accent: '#334155'
+                        }
+                    },
+                    animation: {
+                        'modern-slide': 'modernSlideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'kenburns': 'kenBurns 20s ease-out infinite alternate',
+                        'shimmer': 'shimmer 2s linear infinite',
+                    },
+                    keyframes: {
+                        modernSlideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(40px) scale(0.95)', filter: 'blur(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0) scale(1)', filter: 'blur(0)' },
+                        },
+                        kenBurns: {
+                            '0%': { transform: 'scale(1)' },
+                            '100%': { transform: 'scale(1.2)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' },
+                        }
+                    },
+                    screens: {
+                        'xs': '375px',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .min-h-screen-mobile {
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
+
+        /* Glassmorphism yang lebih smooth */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.65);
+            /* Sedikit lebih transparan */
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #c5a059 0%, #a68340 100%);
+            color: #0f172a;
+            box-shadow: 0 4px 20px rgba(197, 160, 89, 0.25);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .btn-gold:active {
+            transform: scale(0.96);
+        }
+
+        .btn-dark {
+            background: rgba(30, 41, 59, 0.7);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.2s ease;
+        }
+
+        .btn-dark:active {
+            transform: scale(0.98);
+        }
+
+        .bg-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        body {
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        /* Animation delay classes (Tailwind delay-* only sets transition-delay) */
+        .anim-delay-100 { animation-delay: 100ms; }
+        .anim-delay-200 { animation-delay: 200ms; }
+        .anim-delay-300 { animation-delay: 300ms; }
+        .anim-delay-400 { animation-delay: 400ms; }
+        .anim-delay-500 { animation-delay: 500ms; }
+        .anim-delay-600 { animation-delay: 600ms; }
+        .anim-delay-700 { animation-delay: 700ms; }
+        .anim-delay-800 { animation-delay: 800ms; }
+        .anim-delay-900 { animation-delay: 900ms; }
+    </style>
+</head>
+
+<body
+    class="bg-brand-bg min-h-screen-mobile text-white relative overflow-x-hidden selection:bg-brand-gold selection:text-brand-bg font-sans">
+
+    <!-- Background Image -->
+    <div class="fixed inset-0 z-0 overflow-hidden">
+        <img src="public/logo-bg.png" alt="Zaiba Fashion Background"
+            class="w-full h-full object-cover origin-center" style="object-position: center;"
+            onerror="this.src='https://placehold.co/1080x1920/0f172a/white?text=Zaiba+Fashion'">
+        <div class="absolute inset-0 bg-gray-900/50"></div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="relative z-10 w-full max-w-md mx-auto min-h-screen-mobile flex flex-col p-5 sm:p-6 pb-8">
+
+        <!-- Share Button -->
+        <div class="absolute top-5 right-5 z-20">
+            <button onclick="shareLink()"
+                class="w-10 h-10 rounded-full glass-card flex items-center justify-center hover:text-brand-gold active:scale-95 transition-all text-white/90 animate-modern-slide anim-delay-100 opacity-0">
+                <i class="fa-solid fa-arrow-up-from-bracket"></i>
+            </button>
+        </div>
+
+        <!-- Header / Logo Section -->
+        <div class="mt-8 mb-6 flex flex-col items-center text-center animate-modern-slide opacity-0">
+            <!-- Logo Container with Profile Picture -->
+            <div class="relative w-28 h-28 mb-4 group">
+                <div
+                    class="absolute inset-0 bg-white blur-xl opacity-30 rounded-full group-hover:opacity-50 transition-opacity duration-500">
+                </div>
+                <div
+                    class="relative w-full h-full rounded-2xl bg-brand-card border-2 border-white/30 flex items-center justify-center shadow-2xl overflow-hidden">
+                    <!-- Profile Image -->
+                    <img src="public/logo-profil.png" alt="Zaiba Fashion"
+                        class="w-full h-full object-cover rounded-2xl" onerror="this.style.display='none'">
+
+                    <!-- Shiny reflection effect -->
+                    <div
+                        class="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12 z-20">
+                    </div>
+                </div>
+                <div
+                    class="absolute -bottom-2 -right-2 bg-blue-600 text-white text-[10px] px-2 py-0.5 rounded-full font-bold shadow-lg border border-blue-400 flex items-center gap-1">
+                    OFFICIAL
+                    <i class="fa-solid fa-check text-white text-xs"></i>
+                </div>
+            </div>
+
+            <h1 class="text-2xl font-bold text-white tracking-wide">Zaiba Fashion</h1>
+            <div class="inline-block mt-1 mb-3 border-y border-brand-gold/40 py-1.5 px-3">
+                <p class="text-brand-gold text-[10px] sm:text-[11px] font-black tracking-[0.3em] uppercase">
+                    STREETWEAR <span class="text-white/50 px-1">X</span> MODEST
+                </p>
+            </div>
+
+            <p class="text-gray-300 text-[11px] sm:text-xs max-w-[300px] leading-[1.7] font-light mx-auto">
+                <span class="text-white font-medium">Rebel with a cause.</span> Eksplorasi estetika kultur jalanan <span class="italic">urban</span> dalam balutan siluet eksklusif dan <span class="text-brand-gold font-medium">high-quality material</span>.
+            </p>
+
+            <!-- Status Badge -->
+            <div
+                class="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm">
+                <span class="relative flex h-2 w-2">
+                    <span
+                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                </span>
+                <span class="text-[10px] sm:text-xs text-gray-300 font-medium">Ready Stock & Pre-Order</span>
+            </div>
+        </div>
+
+        <!-- Links Container -->
+        <div class="flex flex-col gap-3 w-full flex-grow">
+
+            <!-- Marketplaces Section -->
+            <div class="flex flex-col gap-3">
+                <div
+                    class="animate-modern-slide anim-delay-100 opacity-0 text-xs text-white font-semibold uppercase tracking-wider ml-1 flex items-center gap-2 mb-1">
+                    <span class="relative flex h-1.5 w-1.5">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-green-500"></span>
+                    </span>
+                    Official Marketplaces
+                </div>
+
+                <!-- Tokopedia -->
+                <a href="#" target="_blank"
+                    class="backdrop-blur-md bg-white/20 p-3 rounded-xl flex items-center gap-3 border border-white/30 hover:bg-white/30 transition-all group border-l-[3px] border-l-white animate-modern-slide anim-delay-200 opacity-0 active:scale-[0.98]">
+                    <div class="flex-1 text-left min-w-0">
+                        <h3 class="font-bold text-white text-sm truncate group-hover:text-white transition-colors">Tokopedia
+                        </h3>
+                        <p class="text-[10px] text-white/70 truncate">Official Store Zaiba Fashion</p>
+                    </div>
+                    <div
+                        class="w-9 h-9 rounded-full flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-all">
+                        <img src="https://icon.horse/icon/tokopedia.com" alt="Tokopedia" class="w-5 h-5 sm:w-6 sm:h-6 object-contain">
+                    </div>
+                </a>
+
+                <!-- Shopee -->
+                <a href="#" target="_blank"
+                    class="backdrop-blur-md bg-white/20 p-3 rounded-xl flex items-center gap-3 border border-white/30 hover:bg-white/30 transition-all group border-l-[3px] border-l-white animate-modern-slide anim-delay-300 opacity-0 active:scale-[0.98]">
+                    <div class="flex-1 text-left min-w-0">
+                        <h3 class="font-bold text-white text-sm truncate group-hover:text-white transition-colors">Shopee
+                        </h3>
+                        <p class="text-[10px] text-white/70 truncate">Toko Resmi & Gratis Ongkir</p>
+                    </div>
+                    <div
+                        class="w-9 h-9 rounded-full flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-all">
+                        <img src="https://cdn.simpleicons.org/shopee/EE4D2D" alt="Shopee" class="w-5 h-5 sm:w-6 sm:h-6 object-contain">
+                    </div>
+                </a>
+            </div>
+
+            <div class="h-px bg-white/5 my-2 animate-modern-slide anim-delay-400 opacity-0"></div>
+
+            <!-- Secondary Actions -->
+            <a href="#" target="_blank"
+                class="backdrop-blur-md bg-white/20 w-full p-3.5 sm:p-4 rounded-lg flex items-center gap-3 sm:gap-4 group border border-white/30 animate-modern-slide anim-delay-500 opacity-0 hover:bg-white/30 transition-all">
+                <div
+                    class="w-9 h-9 sm:w-10 sm:h-10 bg-white/30 text-white rounded flex items-center justify-center text-base sm:text-lg shrink-0">
+                    <i class="fa-brands fa-tiktok"></i>
+                </div>
+                <div class="flex-1 text-left min-w-0">
+                    <h3
+                        class="font-semibold text-white text-sm sm:text-base truncate group-hover:text-white transition-colors">
+                        TikTok Shop</h3>
+                    <p class="text-[10px] sm:text-xs text-white/70 truncate">Live Streaming & Promo Eksklusif</p>
+                </div>
+                <i class="fa-solid fa-arrow-right text-white group-hover:text-white transition-colors"></i>
+            </a>
+
+            <a href="https://wa.me/6281234567890" target="_blank"
+                class="backdrop-blur-md bg-white/20 w-full p-3.5 sm:p-4 rounded-lg flex items-center gap-3 sm:gap-4 group border border-white/30 animate-modern-slide anim-delay-600 opacity-0 hover:bg-white/30 transition-all">
+                <div
+                    class="w-9 h-9 sm:w-10 sm:h-10 bg-white/30 text-white rounded flex items-center justify-center text-base sm:text-lg shrink-0">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <div class="flex-1 text-left min-w-0">
+                    <h3
+                        class="font-semibold text-white text-sm sm:text-base truncate group-hover:text-white transition-colors">
+                        Hubungi Admin CS</h3>
+                    <p class="text-[10px] sm:text-xs text-white/70 truncate">Tanya stok & pemesanan manual</p>
+                </div>
+                <i class="fa-solid fa-comment-dots text-white group-hover:text-white transition-colors"></i>
+            </a>
+
+            <!-- Highlights Grid -->
+            <div class="grid grid-cols-2 gap-2 sm:gap-3 animate-modern-slide anim-delay-700 opacity-0">
+                <div
+                    class="backdrop-blur-md bg-white/20 p-3 sm:p-4 rounded-lg flex flex-col items-center justify-center text-center border border-white/30 hover:bg-white/30 transition-colors">
+                    <i class="fa-solid fa-shirt text-white text-lg sm:text-xl mb-1.5 sm:mb-2"></i>
+                    <span class="text-[10px] sm:text-xs font-semibold text-white">Premium Material</span>
+                </div>
+                <div
+                    class="backdrop-blur-md bg-white/20 p-3 sm:p-4 rounded-lg flex flex-col items-center justify-center text-center border border-white/30 hover:bg-white/30 transition-colors">
+                    <i class="fa-solid fa-truck-fast text-white text-lg sm:text-xl mb-1.5 sm:mb-2"></i>
+                    <span class="text-[10px] sm:text-xs font-semibold text-white">Fast Shipping</span>
+                </div>
+            </div>
+
+            <!-- Social Media & Web (Grid 2x2) -->
+            <div class="mt-2 grid grid-cols-2 gap-2 sm:gap-3 animate-modern-slide anim-delay-800 opacity-0">
+                <a href="https://www.instagram.com/eightpark_official?igsh=Y2NpNWljZ2JtZm53" target="_blank"
+                    class="backdrop-blur-md bg-white/20 p-3 rounded-lg flex flex-col items-center justify-center gap-1.5 border border-white/30 hover:bg-white/30 transition-all group active:scale-95">
+                    <i
+                        class="fa-brands fa-instagram text-lg sm:text-xl text-white group-hover:text-pink-500 transition-colors"></i>
+                    <span class="text-[10px] text-white">Instagram</span>
+                </a>
+                <a href="https://www.tiktok.com/@eightparksoreang?_r=1&_t=ZS-91zvWmg8PeX" target="_blank"
+                    class="backdrop-blur-md bg-white/20 p-3 rounded-lg flex flex-col items-center justify-center gap-1.5 border border-white/30 hover:bg-white/30 transition-all group active:scale-95">
+                    <i
+                        class="fa-brands fa-tiktok text-lg sm:text-xl text-white group-hover:text-white transition-colors"></i>
+                    <span class="text-[10px] text-white">TikTok</span>
+                </a>
+                <a href="#" target="_blank"
+                    class="backdrop-blur-md bg-white/20 p-3 rounded-lg flex flex-col items-center justify-center gap-1.5 border border-white/30 hover:bg-white/30 transition-all group active:scale-95">
+                    <img src="https://cdn.simpleicons.org/shopee/EE4D2D" alt="Shopee" class="w-6 h-6 object-contain mb-1 transition-transform group-hover:scale-110">
+                    <span class="text-[10px] text-white">Shopee</span>
+                </a>
+                <a href="#" target="_blank"
+                    class="backdrop-blur-md bg-white/20 p-3 rounded-lg flex flex-col items-center justify-center gap-1.5 border border-white/30 hover:bg-white/30 transition-all group active:scale-95">
+                    <img src="https://icon.horse/icon/tokopedia.com" alt="Tokopedia" class="w-6 h-6 object-contain mb-1 transition-transform group-hover:scale-110">
+                    <span class="text-[10px] text-white">Tokopedia</span>
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-8 py-4 text-center text-xs text-white animate-modern-slide anim-delay-900 opacity-0">
+            <p class="mb-1 tracking-wide font-light text-[10px] sm:text-xs">© 2026 ZAIBA FASHION</p>
+            <p class="opacity-80 text-[9px] sm:text-[10px] mb-2">Premium Streetwear & Modest Fashion.</p>
+            <p class="text-[9px] sm:text-[10px] opacity-70">Official Link Page</p>
+        </footer>
+
+    </main>
+
+    <!-- Success Toast -->
+    <div id="toast"
+        class="fixed bottom-10 left-1/2 -translate-x-1/2 bg-brand-gold text-brand-bg px-6 py-3 rounded shadow-2xl transform transition-all duration-300 translate-y-20 opacity-0 z-50 flex items-center gap-3 font-semibold text-xs sm:text-sm w-max max-w-[90%]">
+        <i class="fa-solid fa-check-circle"></i>
+        <span>Link tersalin!</span>
+    </div>
+
+    <script>
+        function shareLink() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Zaiba Fashion',
+                    text: 'Eksplorasi koleksi pakaian premium terbaru dari Zaiba Fashion.',
+                    url: window.location.href,
+                })
+                    .catch((error) => console.log('Error sharing', error));
+            } else {
+                const dummy = document.createElement('input');
+                document.body.appendChild(dummy);
+                dummy.value = window.location.href;
+                dummy.select();
+                document.execCommand('copy');
+                document.body.removeChild(dummy);
+                showToast();
+            }
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+
+    <!-- Floating AI Chat Button & Panel -->
+    <style>
+        @keyframes floatPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(197,160,89,0.6); }
+            50% { box-shadow: 0 0 0 16px rgba(197,160,89,0); }
+        }
+        @keyframes typingDot {
+            0%, 80%, 100% { transform: scale(0.4); opacity: 0.3; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+        #aichat-panel {
+            transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+            background: linear-gradient(135deg, rgba(15,23,42,0.85) 0%, rgba(30,41,59,0.8) 100%);
+            -webkit-backdrop-filter: blur(24px) saturate(1.8);
+            backdrop-filter: blur(24px) saturate(1.8);
+        }
+        #aichat-panel.hidden-chat { opacity:0; transform: translateY(24px) scale(0.92); pointer-events:none; }
+        #aichat-panel.show-chat { opacity:1; transform: translateY(0) scale(1); pointer-events:auto; }
+        .typing-dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:linear-gradient(135deg,#c5a059,#eecda3); margin:0 2.5px; }
+        .typing-dot:nth-child(1) { animation: typingDot 1.4s infinite 0s; }
+        .typing-dot:nth-child(2) { animation: typingDot 1.4s infinite 0.2s; }
+        .typing-dot:nth-child(3) { animation: typingDot 1.4s infinite 0.4s; }
+        .chat-msg { animation: modernSlideUp 0.4s cubic-bezier(0.16,1,0.3,1) forwards; }
+        #aichat-messages::-webkit-scrollbar { width: 3px; }
+        #aichat-messages::-webkit-scrollbar-track { background: transparent; }
+        #aichat-messages::-webkit-scrollbar-thumb { background: rgba(197,160,89,0.25); border-radius: 4px; }
+        #aichat-btn {
+            background: linear-gradient(135deg, rgba(15,23,42,0.7) 0%, rgba(30,41,59,0.6) 100%);
+            -webkit-backdrop-filter: blur(20px) saturate(1.6);
+            backdrop-filter: blur(20px) saturate(1.6);
+            transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), border-color 0.3s, box-shadow 0.3s;
+        }
+        #aichat-btn.chat-open {
+            transform: rotate(180deg);
+            animation: none;
+            border-color: rgba(197,160,89,0.7);
+        }
+        #aichat-btn .btn-icon {
+            position: absolute;
+            transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        #aichat-btn .btn-icon.icon-hidden {
+            opacity: 0;
+            transform: scale(0.3) rotate(-90deg);
+        }
+        #aichat-btn .btn-icon.icon-visible {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+        }
+    </style>
+
+    <!-- Floating Button -->
+    <button id="aichat-btn" onclick="toggleChat()"
+        class="fixed bottom-6 right-6 z-[60] w-[58px] h-[58px] rounded-full border border-brand-gold/40 text-brand-gold flex items-center justify-center"
+        style="animation: floatPulse 2.5s infinite;"
+        aria-label="Chat AI Zaiba" title="Chat AI Zaiba">
+        <i id="aichat-icon-open" class="fa-solid fa-robot text-xl btn-icon icon-visible"></i>
+        <i id="aichat-icon-close" class="fa-solid fa-xmark text-xl btn-icon icon-hidden"></i>
+    </button>
+
+    <!-- Chat Panel -->
+    <div id="aichat-panel" class="hidden-chat fixed bottom-[100px] right-4 z-[60] w-[340px] sm:w-[370px] max-h-[480px] rounded-2xl border border-brand-gold/20 shadow-[0_16px_48px_rgba(0,0,0,0.55),0_0_0_1px_rgba(197,160,89,0.08)] flex flex-col overflow-hidden">
+        <!-- Header -->
+        <div class="flex items-center gap-3 px-4 py-3.5 border-b border-white/10" style="background:linear-gradient(90deg,rgba(197,160,89,0.08) 0%,transparent 100%);">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-gold/30 to-brand-gold/10 border border-brand-gold/30 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-robot text-brand-gold text-sm"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+                <p class="text-white text-sm font-bold leading-tight tracking-wide">Zaiba AI</p>
+                <p class="text-brand-gold/70 text-[10px] flex items-center gap-1.5 mt-0.5"><span class="inline-block w-1.5 h-1.5 rounded-full bg-green-400 shadow-[0_0_6px_rgba(74,222,128,0.6)]"></span> Online</p>
+            </div>
+            <button onclick="toggleChat()" class="w-7 h-7 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white/40 hover:text-white hover:bg-white/10 transition-all" title="Minimize chat" aria-label="Minimize chat">
+                <i class="fa-solid fa-chevron-down text-[10px]"></i>
+            </button>
+        </div>
+
+        <!-- Messages -->
+        <div id="aichat-messages" class="flex-1 overflow-y-auto px-4 py-4 space-y-3" style="min-height:200px; max-height:300px;">
+            <!-- Welcome Message -->
+            <div class="chat-msg flex gap-2.5">
+                <div class="w-7 h-7 rounded-full bg-gradient-to-br from-brand-gold/30 to-brand-gold/10 border border-brand-gold/25 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-robot text-brand-gold text-[10px]"></i>
+                </div>
+                <div class="bg-white/[0.07] border border-white/[0.08] rounded-2xl rounded-tl-md px-3.5 py-2.5 max-w-[85%]">
+                    <p class="text-white/90 text-xs leading-[1.7]">
+                        Halo! Selamat datang di <span class="text-brand-gold font-semibold">Zaiba Fashion</span>. Ada yang bisa saya bantu hari ini?
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Replies Slider -->
+        <div id="aichat-quick" class="px-4 pb-2.5 overflow-x-auto no-scrollbar">
+            <div class="flex gap-2 w-max">
+                <button onclick="sendQuick(this)" class="text-[10px] px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-white/70 hover:text-brand-gold hover:border-brand-gold/30 hover:bg-brand-gold/10 transition-all active:scale-95 whitespace-nowrap">Cara Order</button>
+                <button onclick="sendQuick(this)" class="text-[10px] px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-white/70 hover:text-brand-gold hover:border-brand-gold/30 hover:bg-brand-gold/10 transition-all active:scale-95 whitespace-nowrap">Cek Ongkir</button>
+                <button onclick="sendQuick(this)" class="text-[10px] px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-white/70 hover:text-brand-gold hover:border-brand-gold/30 hover:bg-brand-gold/10 transition-all active:scale-95 whitespace-nowrap">Produk Terbaru</button>
+                <button onclick="sendQuick(this)" class="text-[10px] px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-white/70 hover:text-brand-gold hover:border-brand-gold/30 hover:bg-brand-gold/10 transition-all active:scale-95 whitespace-nowrap">Hubungi Admin</button>
+                <button onclick="sendQuick(this)" class="text-[10px] px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-white/70 hover:text-brand-gold hover:border-brand-gold/30 hover:bg-brand-gold/10 transition-all active:scale-95 whitespace-nowrap">Size Chart</button>
+                <button onclick="sendQuick(this)" class="text-[10px] px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-white/70 hover:text-brand-gold hover:border-brand-gold/30 hover:bg-brand-gold/10 transition-all active:scale-95 whitespace-nowrap">Metode Bayar</button>
+            </div>
+        </div>
+
+        <!-- Input -->
+        <div class="px-3 pb-3">
+            <div class="flex items-center gap-2 bg-white/[0.06] rounded-xl px-3.5 py-2.5 border border-white/10 focus-within:border-brand-gold/30 transition-all">
+                <input id="aichat-input" type="text" placeholder="Ketik pertanyaan..."
+                    class="flex-1 bg-transparent text-white text-xs outline-none placeholder:text-white/25"
+                    onkeydown="if(event.key==='Enter')sendMsg()">
+                <button onclick="sendMsg()" class="w-8 h-8 rounded-lg bg-brand-gold/15 border border-brand-gold/25 flex items-center justify-center text-brand-gold hover:bg-brand-gold/25 transition-all active:scale-90" title="Kirim pesan" aria-label="Kirim pesan">
+                    <i class="fa-solid fa-paper-plane text-xs"></i>
+                </button>
+            </div>
+            <p class="text-center text-[9px] text-white/20 mt-2 tracking-wider">POWERED BY ZAIBA AI ✦</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleChat() {
+            const btn = document.getElementById('aichat-btn');
+            const panel = document.getElementById('aichat-panel');
+            const iconOpen = document.getElementById('aichat-icon-open');
+            const iconClose = document.getElementById('aichat-icon-close');
+            const isOpen = panel.classList.contains('show-chat');
+            if (isOpen) {
+                // Close
+                panel.classList.remove('show-chat');
+                panel.classList.add('hidden-chat');
+                btn.classList.remove('chat-open');
+                iconOpen.classList.remove('icon-hidden');
+                iconOpen.classList.add('icon-visible');
+                iconClose.classList.remove('icon-visible');
+                iconClose.classList.add('icon-hidden');
+            } else {
+                // Open
+                panel.classList.remove('hidden-chat');
+                panel.classList.add('show-chat');
+                btn.classList.add('chat-open');
+                iconOpen.classList.remove('icon-visible');
+                iconOpen.classList.add('icon-hidden');
+                iconClose.classList.remove('icon-hidden');
+                iconClose.classList.add('icon-visible');
+            }
+        }
+
+        function sendQuick(btn) {
+            const text = btn.textContent.trim();
+            appendMsg(text, 'user');
+            document.getElementById('aichat-quick').style.display = 'none';
+            showTyping();
+            setTimeout(() => {
+                removeTyping();
+                let reply = '';
+                if (text.includes('Order')) {
+                    reply = 'Untuk order, silakan klik link <b class="text-brand-gold">Shopee</b>, <b class="text-brand-gold">Tokopedia</b>, atau <b class="text-brand-gold">TikTok Shop</b> di halaman utama. Bisa juga langsung chat Admin via WhatsApp! 🛍️';
+                } else if (text.includes('Ongkir')) {
+                    reply = 'Ongkir dihitung otomatis saat checkout di marketplace. Kami juga sering ada promo <b class="text-brand-gold">Gratis Ongkir</b>! Cek di Shopee untuk diskon terbanyak. 📦✨';
+                } else if (text.includes('Produk')) {
+                    reply = 'Koleksi terbaru kami: <b class="text-brand-gold">Kaos Oversize Drop Shoulder</b>, <b class="text-brand-gold">Gamis Premium Linen</b>, dan <b class="text-brand-gold">Hoodie Street Culture</b>. Follow Instagram kami untuk update harian! 🔥';
+                } else if (text.includes('Admin')) {
+                    reply = 'Silakan hubungi Admin CS kami via <b class="text-brand-gold">WhatsApp</b> di tombol "Hubungi Admin CS" pada halaman utama. Kami fast response! ⚡';
+                }
+                appendMsg(reply, 'bot');
+            }, 1200 + Math.random() * 800);
+        }
+
+        const OPENROUTER_KEY = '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';
+        const chatHistory = [
+            {
+                role: 'system',
+                content: `Kamu adalah Zaiba AI, asisten virtual resmi dari Zaiba Fashion — brand streetwear dan modest fashion (gamis) premium Indonesia.
+
+ATURAN UTAMA (WAJIB DIPATUHI):
+1. JANGAN PERNAH mengarang atau membuat informasi palsu
+2. Jika kamu TIDAK TAHU jawabannya, katakan jujur: "Untuk pertanyaan ini, saya sarankan Anda langsung hubungi Admin CS kami via WhatsApp agar jawabannya akurat."
+3. Hanya jawab berdasarkan FAKTA yang tertulis di bawah ini
+4. Jangan buat harga, stok, promo, atau detail produk yang tidak ada di daftar fakta
+5. DILARANG KERAS MENGGUNAKAN EMOJI. Jawaban harus bersih, baku, natural, dan sangat profesional.
+
+FAKTA YANG BOLEH DIJAWAB:
+- Brand: Zaiba Fashion (streetwear & modest fashion)
+- Marketplace resmi: Shopee, Tokopedia, TikTok Shop
+- Cara order: Melalui marketplace resmi atau hubungi Admin CS via WhatsApp
+- Ekspedisi: JNE, J&T, SiCepat, Anteraja
+- Ukuran tersedia: S, M, L, XL, XXL
+- Untuk detail harga, stok, warna, dan promo → SELALU arahkan ke marketplace atau Admin CS
+- Untuk komplain/retur → SELALU arahkan ke Admin CS via WhatsApp
+
+Kepribadian:
+- Profesional, sangat bersih, dan informatif
+- Jawab singkat (max 2-3 kalimat)
+- Bahasa Indonesia baku namun natural
+- TANPA EMOJI SAMA SEKALI`
+            }
+        ];
+
+        async function callAI(userText) {
+            chatHistory.push({ role: 'user', content: userText });
+            showTyping();
+
+            try {
+                const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${OPENROUTER_KEY}`,
+                        'Content-Type': 'application/json',
+                        'HTTP-Referer': window.location.href,
+                        'X-Title': 'Zaiba Fashion AI'
+                    },
+                    body: JSON.stringify({
+                        model: 'anthropic/claude-3-haiku',
+                        messages: chatHistory.slice(-12),
+                        max_tokens: 250,
+                        temperature: 0.3
+                    })
+                });
+
+                const data = await res.json();
+                removeTyping();
+
+                if (data.choices && data.choices[0]) {
+                    let reply = data.choices[0].message.content;
+                    // Extra safeguard: Strip any emojis generated by the AI
+                    reply = reply.replace(/([\u2700-\u27BF]|[\uE000-\uF8FF]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|[\u2011-\u26FF]|\uD83E[\uDD10-\uDDFF])/g, '').trim();
+                    chatHistory.push({ role: 'assistant', content: reply });
+                    appendMsg(reply, 'bot');
+                } else {
+                    appendMsg('Maaf, ada gangguan teknis. Silakan hubungi Admin CS langsung ya.', 'bot');
+                }
+            } catch (err) {
+                removeTyping();
+                appendMsg('Koneksi terputus. Coba lagi atau langsung chat Admin CS kami.', 'bot');
+            }
+        }
+
+        function sendQuick(btn) {
+            const text = btn.textContent.trim();
+            appendMsg(text, 'user');
+            document.getElementById('aichat-quick').style.display = 'none';
+            callAI(text);
+        }
+
+        function sendMsg() {
+            const input = document.getElementById('aichat-input');
+            const text = input.value.trim();
+            if (!text) return;
+            input.value = '';
+            appendMsg(text, 'user');
+            callAI(text);
+        }
+
+        function appendMsg(html, type) {
+            const container = document.getElementById('aichat-messages');
+            const wrapper = document.createElement('div');
+            wrapper.className = 'chat-msg flex gap-2.5 ' + (type === 'user' ? 'justify-end' : '');
+            if (type === 'bot') {
+                wrapper.innerHTML = `
+                    <div class="w-7 h-7 rounded-full bg-gradient-to-br from-brand-gold/30 to-brand-gold/10 border border-brand-gold/25 flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-solid fa-robot text-brand-gold text-[10px]"></i>
+                    </div>
+                    <div class="bg-white/[0.07] border border-white/[0.08] rounded-2xl rounded-tl-md px-3.5 py-2.5 max-w-[85%]">
+                        <p class="text-white/90 text-xs leading-[1.7]">${html}</p>
+                    </div>`;
+            } else {
+                wrapper.innerHTML = `
+                    <div class="bg-brand-gold/15 border border-brand-gold/20 rounded-2xl rounded-tr-md px-3.5 py-2.5 max-w-[85%]">
+                        <p class="text-white/90 text-xs leading-[1.7]">${html}</p>
+                    </div>`;
+            }
+            container.appendChild(wrapper);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function showTyping() {
+            const container = document.getElementById('aichat-messages');
+            const typing = document.createElement('div');
+            typing.id = 'typing-indicator';
+            typing.className = 'chat-msg flex gap-2.5';
+            typing.innerHTML = `
+                <div class="w-7 h-7 rounded-full bg-gradient-to-br from-brand-gold/30 to-brand-gold/10 border border-brand-gold/25 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-robot text-brand-gold text-[10px]"></i>
+                </div>
+                <div class="bg-white/[0.07] border border-white/[0.08] rounded-2xl rounded-tl-md px-4 py-3">
+                    <span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>
+                </div>`;
+            container.appendChild(typing);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function removeTyping() {
+            const t = document.getElementById('typing-indicator');
+            if (t) t.remove();
+        }
+    </script>
+</body>
+
+</html>
